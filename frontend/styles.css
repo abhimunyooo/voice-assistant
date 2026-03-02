@@ -1,0 +1,300 @@
+/* styles.css
+   ─────────────────────────────────────────────
+   Aesthetic: Industrial terminal — dark, precise, monochromatic
+   with a single electric accent. Feels like a real system tool,
+   not a consumer app.
+   ───────────────────────────────────────────── */
+
+/* ── Variables ──────────────────────────────── */
+:root {
+  --bg:        #0a0a0a;
+  --surface:   #111111;
+  --border:    #222222;
+  --accent:    #00ff88;       /* electric green — the single pop of color */
+  --accent-dim:#00ff8833;
+  --text:      #e8e8e8;
+  --text-muted:#555555;
+  --text-dim:  #333333;
+  --danger:    #ff4455;
+  --font-head: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+/* ── Reset ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ───────────────────────────────────── */
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+/* ── Grid background ────────────────────────── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Main layout ────────────────────────────── */
+main {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px;
+}
+
+/* ── Header ─────────────────────────────────── */
+header {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--text);
+}
+
+.logo-bracket {
+  color: var(--accent);
+}
+
+.tag {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ── Stage (mic + rings) ────────────────────── */
+.stage {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pulse rings */
+.rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ring-1 { width: 130px; height: 130px; }
+.ring-2 { width: 160px; height: 160px; }
+.ring-3 { width: 195px; height: 195px; }
+
+/* Rings animate only when listening */
+.rings.active .ring {
+  opacity: 1;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.rings.active .ring-2 { animation-delay: 0.4s; }
+.rings.active .ring-3 { animation-delay: 0.8s; }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.92); opacity: 0.8; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+/* ── Mic button ─────────────────────────────── */
+.mic-btn {
+  position: relative;
+  z-index: 2;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  outline: none;
+}
+
+.mic-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mic-btn:not(:disabled):hover {
+  border-color: var(--accent);
+  background: #0f1f16;
+  transform: scale(1.04);
+}
+
+.mic-btn.listening {
+  border-color: var(--accent);
+  background: #0a1a10;
+}
+
+.mic-btn.speaking {
+  border-color: #4488ff;
+  background: #0a0f1a;
+}
+
+.mic-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.mic-btn.listening .mic-icon { color: var(--accent); }
+.mic-btn.speaking  .mic-icon { color: #4488ff; }
+
+.mic-label {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  transition: color 0.2s;
+}
+
+.mic-btn.listening .mic-label { color: var(--accent); }
+.mic-btn.speaking  .mic-label { color: #4488ff; }
+
+/* ── Status bar ─────────────────────────────── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: background 0.3s;
+}
+
+.status-dot.ready     { background: var(--accent); }
+.status-dot.listening { background: var(--accent); animation: blink 1s infinite; }
+.status-dot.speaking  { background: #4488ff; }
+.status-dot.error     { background: var(--danger); }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+.status-text {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ── Transcript box ─────────────────────────── */
+.transcript-box {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px 20px;
+  min-height: 80px;
+}
+
+.transcript-header {
+  margin-bottom: 10px;
+}
+
+.transcript-tag {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+}
+
+.transcript-content {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+  min-height: 40px;
+}
+
+.transcript-placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ── Metrics bar ────────────────────────────── */
+.metrics-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+}
+
+.metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 4px;
+}
+
+.metric-label {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.metric-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}

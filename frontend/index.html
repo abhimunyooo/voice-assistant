@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="grid-bg"></div>
+
+  <main>
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">VOICE</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="header-meta">
+        <span class="tag">Whisper · XTTS · LiveKit</span>
+      </div>
+    </header>
+
+    <!-- Center stage: the mic button -->
+    <section class="stage">
+
+      <!-- Animated rings (pulse when active) -->
+      <div class="rings" id="rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+
+      <!-- The main mic button -->
+      <button class="mic-btn" id="micBtn" disabled>
+        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z"/>
+          <path d="M19 10a7 7 0 0 1-14 0"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8"  y1="23" x2="16" y2="23"/>
+        </svg>
+        <span class="mic-label" id="micLabel">CONNECTING</span>
+      </button>
+
+    </section>
+
+    <!-- Status line -->
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">Initialising system...</span>
+    </div>
+
+    <!-- Transcript display -->
+    <div class="transcript-box" id="transcriptBox">
+      <div class="transcript-header">
+        <span class="transcript-tag">TRANSCRIPT</span>
+      </div>
+      <div class="transcript-content" id="transcriptContent">
+        <span class="transcript-placeholder">Waiting for speech...</span>
+      </div>
+    </div>
+
+    <!-- Metrics bar -->
+    <div class="metrics-bar" id="metricsBar">
+      <div class="metric">
+        <span class="metric-label">ASR</span>
+        <span class="metric-value" id="asrVal">—</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric">
+        <span class="metric-label">TTS</span>
+        <span class="metric-value" id="ttsVal">—</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric">
+        <span class="metric-label">LANG</span>
+        <span class="metric-value" id="langVal">—</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric">
+        <span class="metric-label">RTF</span>
+        <span class="metric-value" id="rtfVal">—</span>
+      </div>
+    </div>
+
+    <!-- Hidden audio element for bot playback -->
+    <audio id="botAudio" autoplay></audio>
+
+  </main>
+
+  <!-- LiveKit JS SDK (loaded from CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

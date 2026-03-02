@@ -1,0 +1,22 @@
+# ── WebRTC / LiveKit ─────────────────────────
+livekit               # LiveKit Python SDK (server-side room management)
+livekit-agents        # LiveKit agents framework (handles audio tracks)
+
+# ── ASR ──────────────────────────────────────
+openai-whisper        # Whisper speech recognition (runs fully locally)
+
+# ── TTS ──────────────────────────────────────
+TTS                   # Coqui TTS (multilingual, runs locally)
+
+# ── Deep Learning (required by Whisper + Coqui) ──
+torch                 # PyTorch — the ML backbone
+torchaudio            # Audio utilities for PyTorch
+
+# ── Audio processing ─────────────────────────
+soundfile             # Read/write .wav files
+numpy                 # Numerical operations on audio arrays
+
+# ── Backend ──────────────────────────────────
+fastapi               # Web framework for our API
+uvicorn               # ASGI server to run FastAPI
+python-dotenv         # Load .env config files
